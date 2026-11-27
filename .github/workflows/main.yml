@@ -1,0 +1,70 @@
+name: main
+# The pool's own health, on every push to main: the pinned statements build and export, every
+# merged solution in Solutions/ still verifies, RECORDS.json says exactly what is proved, and the
+# adversarial suite in tests/cheats/ is refused (or, for the honest files, accepted) by the same
+# checker a pull request meets. Also saves the Lake cache the pull request check restores.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir pytest==8.4.2
+      - name: Gate, header and attempts tests
+        run: python -m pytest tests -q
+      - name: The attempts log
+        run: python -I checker/attempts_check.py open-conjectures-lean
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_SANDBOX_TOOLCHAIN: /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan-init.sh" https://raw.githubusercontent.com/leanprover/elan/v4.4.0/elan-init.sh
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore Lake packages
+        id: lake
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Mathlib's prebuilt cache
+        run: lake exe cache get
+      - name: Save Lake packages
+        if: steps.lake.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Build and export the pinned statements
+        run: python3 -I checker/check.py challenge
+      - name: Pull the sandbox image
+        run: docker pull ubuntu:24.04
+      - name: Every merged solution verifies, and RECORDS.json agrees
+        run: python3 -I checker/check.py main
+      - name: The adversarial suite
+        run: python3 -I checker/check.py cheats

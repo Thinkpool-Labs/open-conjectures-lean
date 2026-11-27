@@ -1,0 +1,393 @@
+{
+ "note": "Every pinned statement, by its Lean name. A pinned theorem is proved when a merged file in Solutions/ proves it and checker/check.py verifies it with lake comparator (the pinned statement, only propext, Quot.sound and Classical.choice, kernel replay). kind: conjecture (open), partial (a special case or weaker result, most known on paper but not formalised), warmup (easy, to learn the pipeline). Statements copied from google-deepmind/formal-conjectures (Apache-2.0) at commit f606af160664c5a10952e9a957b100a1cd45bbeb; upstream null means a statement this pool added. Only the maintainer edits this file.",
+ "toolchain": "leanprover/lean4:v4.36.0, mathlib v4.36.0",
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "statements": [
+  {
+   "name": "Erdos242.erdos_242",
+   "problem": "erdos-straus",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/ErdosProblems/242.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Erdos Problem 242; open at erdosproblems.com (status 'falsifiable', i.e. open)"
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.schinzel_generalization",
+   "problem": "erdos-straus",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/ErdosProblems/242.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.five",
+   "problem": "erdos-straus",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.even",
+   "problem": "erdos-straus",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical identity"
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.mod_four_eq_three",
+   "problem": "erdos-straus",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical identity"
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.mod_three_eq_two",
+   "problem": "erdos-straus",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical identity"
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.le_two_hundred",
+   "problem": "erdos-straus",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "finite check"
+  },
+  {
+   "name": "Erdos242.erdos_242.variants.mordell",
+   "problem": "erdos-straus",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Mordell's residue classes mod 840; known on paper, not formalised"
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture",
+   "problem": "collatz",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/CollatzConjecture.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Erdos Problem 1135; open at erdosproblems.com"
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.six",
+   "problem": "collatz",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.twenty_seven",
+   "problem": "collatz",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.pow_two",
+   "problem": "collatz",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.le_thousand",
+   "problem": "collatz",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "finite check, kernel-checked"
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.eventually_smaller",
+   "problem": "collatz",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "equivalent to the conjecture"
+  },
+  {
+   "name": "CollatzConjecture.collatz_conjecture.variants.mod_four_eq_one",
+   "problem": "collatz",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture",
+   "problem": "odd-perfect",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/PerfectNumbers.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture.variants.twenty_eight",
+   "problem": "odd-perfect",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture.variants.not_prime_pow",
+   "problem": "odd-perfect",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical"
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture.variants.three_prime_factors",
+   "problem": "odd-perfect",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical"
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture.variants.four_prime_factors",
+   "problem": "odd-perfect",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "classical (the known bound is 10, Nielsen 2015)"
+  },
+  {
+   "name": "PerfectNumbers.odd_perfect_number_conjecture.variants.not_dvd_105",
+   "problem": "odd-perfect",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Sylvester"
+  },
+  {
+   "name": "UnionClosed.union_closed",
+   "problem": "union-closed",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/UnionClosed.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight",
+   "problem": "union-closed",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/UnionClosed.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.singleton_mem",
+   "problem": "union-closed",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/UnionClosed.lean, @[category research solved] (proved upstream)",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.pair_mem",
+   "problem": "union-closed",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Sarvate and Renaud 1989"
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.univ_card_three",
+   "problem": "union-closed",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "finite check"
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.univ_card_four",
+   "problem": "union-closed",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "finite check, large"
+  },
+  {
+   "name": "LonelyRunnerConjecture.lonely_runner_conjecture",
+   "problem": "lonely-runner",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "LonelyRunnerConjecture.lonely_runner_conjecture.variants.one",
+   "problem": "lonely-runner",
+   "kind": "warmup",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "LonelyRunnerConjecture.lonely_runner_conjecture.variants.two",
+   "problem": "lonely-runner",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "known on paper"
+  },
+  {
+   "name": "LonelyRunnerConjecture.lonely_runner_conjecture.variants.three",
+   "problem": "lonely-runner",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "known on paper"
+  },
+  {
+   "name": "LonelyRunnerConjecture.lonely_runner_conjecture.variants.four",
+   "problem": "lonely-runner",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "known on paper"
+  },
+  {
+   "name": "GracefulLabeling.graceful_tree_conjecture",
+   "problem": "graceful-tree",
+   "kind": "conjecture",
+   "status": "open",
+   "upstream": "google-deepmind/formal-conjectures@f606af1 FormalConjectures/Wikipedia/GracefulLabeling.lean, @[category research open]",
+   "solution": null,
+   "proved_by": null,
+   "date": null
+  },
+  {
+   "name": "GracefulLabeling.graceful_tree_conjecture.variants.star",
+   "problem": "graceful-tree",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "known"
+  },
+  {
+   "name": "GracefulLabeling.graceful_tree_conjecture.variants.path",
+   "problem": "graceful-tree",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "Rosa 1967"
+  },
+  {
+   "name": "GracefulLabeling.graceful_tree_conjecture.variants.card_le_eight",
+   "problem": "graceful-tree",
+   "kind": "partial",
+   "status": "open",
+   "upstream": null,
+   "solution": null,
+   "proved_by": null,
+   "date": null,
+   "note": "finite, known by computer"
+  }
+ ]
+}

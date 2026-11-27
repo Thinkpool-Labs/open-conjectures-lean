@@ -1,0 +1,22 @@
+Open conjectures, in Lean (Thinkpool-Labs/open-conjectures-lean)
+Copyright 2026 Thinkpool-Labs
+
+This product includes material from Formal Conjectures
+(https://github.com/google-deepmind/formal-conjectures), copyright 2025 The Formal Conjectures
+Authors, licensed under the Apache License, Version 2.0, taken at commit
+f606af160664c5a10952e9a957b100a1cd45bbeb:
+
+- the statements of the six conjectures and the upstream variants in OpenConjectures/Statements/
+  (from FormalConjectures/ErdosProblems/242.lean and FormalConjectures/Wikipedia/
+  CollatzConjecture.lean, PerfectNumbers.lean, UnionClosed.lean, LonelyRunnerConjecture.lean and
+  GracefulLabeling.lean), with their documentation comments;
+- the definitions in OpenConjectures/Defs.lean (collatzStep, IsUnionClosed).
+
+Changes: the files were rewritten for this repository. The upstream attributes (category, AMS) and
+the dependency on FormalConjecturesUtil were removed, solved upstream variants other than
+union_closed.variants.singleton_mem were left out, the two definitions were moved into one file,
+and further special cases and partial results were added beside each conjecture. Each changed file
+carries the upstream copyright notice and a modification notice.
+
+The checker, the workflows and the documentation are original to this repository. The attempts
+log's checker (checker/attempts_check.py) is shared with the other Thinkpool-Labs pools.

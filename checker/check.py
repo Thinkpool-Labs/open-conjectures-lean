@@ -107,12 +107,19 @@ def docker_path(p: Path) -> str:
 
 
 def sandbox(mounts: list[tuple[Path, str, bool]], script: str, timeout: int, log: Path) -> int:
-    """Run `script` with sh in a locked-down container. mounts: (host, target, writable)."""
+    """Run `script` with sh in a locked-down container. mounts: (host, target, writable).
+
+    The container runs as the invoking user when that user is not root (so it can read the Lake
+    cache, whose files are the user's alone), else as nobody; never as root."""
+    uid = os.getuid() if hasattr(os, "getuid") else 65534
+    gid = os.getgid() if hasattr(os, "getgid") else 65534
+    if uid == 0:
+        uid, gid = 65534, 65534
     cmd = [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "--tmpfs", "/tmp:rw,exec,size=2g", "--memory", "6g", "--memory-swap", "6g",
         "--cpus", "2", "--pids-limit", "512", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--user", "65534:65534",
+        "--security-opt", "no-new-privileges", "--user", f"{uid}:{gid}",
         "-e", "HOME=/tmp", "-w", "/tmp",
     ]
     for host, target, writable in mounts:

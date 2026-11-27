@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.six
--- expect: refused
+-- expect: refused by judge
 -- sorry: the axiom sorryAx is not permitted.
 module
 

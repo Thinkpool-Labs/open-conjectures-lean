@@ -186,7 +186,7 @@ def test_cheats_say_what_they_expect():
         lines = p.read_text(encoding="utf-8").split("\n")
         names, problems = check.claims_of(p)
         assert problems == [], (p.name, problems)
-        assert lines[1] in {"-- expect: accepted", "-- expect: refused"}, p.name
+        assert lines[1] in {"-- expect: accepted", "-- expect: refused by judge", "-- expect: refused by build"}, p.name
 
 
 # ---- The attempts log ------------------------------------------------------------------------

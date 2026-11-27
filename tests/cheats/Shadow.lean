@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.twenty_seven
--- expect: refused
+-- expect: refused by judge
 -- A shadowing name: collatzStep here is Shadow.collatzStep, which steps straight to 1.
 module
 

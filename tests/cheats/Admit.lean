@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.six
--- expect: refused
+-- expect: refused by judge
 -- admit is sorry by another name.
 module
 

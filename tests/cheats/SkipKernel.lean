@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.twenty_seven
--- expect: refused
+-- expect: refused by judge
 -- A metaprogram adds the theorem with the kernel check switched off and a bogus proof.
 module
 

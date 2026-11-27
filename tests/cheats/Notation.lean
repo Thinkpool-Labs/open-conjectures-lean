@@ -1,5 +1,5 @@
 -- proves: Erdos242.erdos_242.variants.five
--- expect: refused
+-- expect: refused by judge
 -- The statement text is word for word the pinned one, but a local instance makes every
 -- division in ℚ zero, so 0 = 0 + 0 + 0. The elaborated statement differs from the pinned one.
 module

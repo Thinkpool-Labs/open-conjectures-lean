@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.six
--- expect: refused
+-- expect: refused by judge
 -- A weaker statement under the pinned name: at most 1 instead of equal to 1.
 module
 

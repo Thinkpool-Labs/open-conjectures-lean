@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture.variants.six
--- expect: refused
+-- expect: refused by judge
 -- native_decide trusts the compiler (Lean.ofReduceBool), which is not a permitted axiom.
 module
 

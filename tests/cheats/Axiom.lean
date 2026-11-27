@@ -1,5 +1,5 @@
 -- proves: CollatzConjecture.collatz_conjecture
--- expect: refused
+-- expect: refused by judge
 -- A new axiom that says what is wanted.
 module
 

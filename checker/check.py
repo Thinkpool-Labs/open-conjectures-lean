@@ -237,13 +237,13 @@ def judge_file(path: Path, names: list[str], work: Path) -> dict[str, str]:
     code = sandbox([(ROOT, "/repo", False), (src, "/in", False), (out, "/out", True)], script,
                    BUILD_TIMEOUT + 700, build_log)
     if code != 0:
-        why = "build or export failed:\n" + tail(build_log)
+        why = "build failed (or its export did):\n" + tail(build_log)
         return {n: why for n in names}
     export = out / "solution.ndjson"
     if not export.is_file() or export.is_symlink():
-        return {n: "no export was written" for n in names}
+        return {n: "build failed: no export was written" for n in names}
     if export.stat().st_size > MAX_EXPORT_BYTES:
-        return {n: "the export is larger than the limit" for n in names}
+        return {n: "build failed: the export is larger than the limit" for n in names}
 
     verdicts = {}
     for name in names:
@@ -351,7 +351,10 @@ def mode_main() -> int:
 
 
 def mode_cheats() -> int:
-    """Every file in tests/cheats/ says `-- expect: accepted` or `-- expect: refused` on line 2."""
+    """Every file in tests/cheats/ says on line 2 what must happen to it: `-- expect: accepted`,
+    `-- expect: refused by judge` (it builds, and lake comparator refuses it) or
+    `-- expect: refused by build`. A cheat refused at the wrong stage fails the suite: a cheat the
+    judge never saw proves nothing about the judge."""
     need_challenge()
     ok = True
     before = tree_digest()
@@ -359,10 +362,20 @@ def mode_cheats() -> int:
         second = p.read_text(encoding="utf-8").split("\n")[1].strip()
         want = second.removeprefix("-- expect:").strip()
         names, verdicts, problems = judge(p)
-        accepted = not problems and bool(verdicts) and all(v == "verified" for v in verdicts.values())
-        got = "accepted" if accepted else "refused"
+        values = list(verdicts.values())
+        if problems or not values:
+            got = "refused by header"
+        elif all(v == "verified" for v in values):
+            got = "accepted"
+        elif any(v.startswith("build failed") for v in values):
+            got = "refused by build"
+        else:
+            got = "refused by judge"
         why = "; ".join(problems) or "; ".join(f"{n}: {v.splitlines()[0]}" for n, v in verdicts.items())
         say(f"{'ok  ' if got == want else 'FAIL'} {p.name}: expected {want}, got {got} ({why})")
+        if got != want:
+            for v in values:
+                say("    " + v.replace("\n", "\n    "))
         ok &= got == want
     if tree_digest() != before:
         say("FAIL: the trusted tree changed while cheats were built")
